@@ -242,11 +242,12 @@ def test_scoring_with_taxonomy():
 
 
 def test_scoring_empty_inputs():
-    """Empty IG results → all zeros."""
+    """Empty IG results → zero scores, supplied oracle count kept."""
     score = compute_user_score([], [], "u1", "d", "m", oracle_count=5)
     assert score.ig_normalized == 0.0
     assert score.is_normalized == 0.0
     assert score.harmonic_mean == 0.0
+    assert score.oracle_count == 5
 
 
 # ---------------------------------------------------------------------------
