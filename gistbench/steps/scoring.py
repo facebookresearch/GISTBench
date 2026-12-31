@@ -50,6 +50,7 @@ def compute_user_score(
     if not ig_results:
         return UserScore(
             user_id=user_id, dataset=dataset, model=model,
+            oracle_count=oracle_count,
         )
 
     # Build interest -> verified mapping

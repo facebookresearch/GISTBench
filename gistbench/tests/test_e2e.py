@@ -113,10 +113,11 @@ def test_e2e_single_user():
     assert score.model == "gpt-4o-mini"
     assert 0.0 <= score.ig_normalized <= 1.0
     assert 0.0 <= score.is_normalized <= 1.0
-    assert score.oracle_count > 0, "Expected at least one interest to be extracted"
+    assert result.ig_results, "Expected at least one interest to be extracted"
+    assert score.oracle_count == oracle.count("u1")
 
     print(f"\n--- E2E Single User Results (with judge) ---")
-    print(f"  Interests found: {score.oracle_count}")
+    print(f"  Interests found: {len(result.ig_results)}")
     print(f"  IG_F1:  {score.ig_normalized:.3f}")
     print(f"  IS:     {score.is_normalized:.3f}")
 
